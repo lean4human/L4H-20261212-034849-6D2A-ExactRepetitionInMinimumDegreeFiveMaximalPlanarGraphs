@@ -24,6 +24,30 @@
           "value": "判定这一阶数序列中的每一项能否达到度数重复数的精确下界，也即取等所要求的度序列能否总由极大平面图实现。"
         }
       },
+      "review": {
+        "boundary_cases": "The strict cutoff excludes forty-eight and the first included order is fifty-one, with candidate repetition twenty-one. The divisibility hypothesis excludes each other residue class and ensures an integral quotient.",
+        "correspondence": {
+          "conclusion": "At every permitted order, some feasible graph has repetition equal to one third of the sum of the order and twelve, and every feasible graph of that order has repetition at least this value.",
+          "correspondence": "An exact minimum over a finite graph class consists of an attained value and a lower bound for the entire class. Divisibility makes the Lean natural division exact and agrees with the ceiling in Theorem Twelve.",
+          "definitions": "Repetition is the largest multiplicity of a vertex degree. The candidate graphs are simple graphs on the given number of vertices and are maximal under planar edge addition with minimum degree exactly five.",
+          "hypotheses": "Each order is a natural number strictly greater than forty-eight and divisible by three. Every feasible graph must be finite, simple, planar, edge maximal on its vertex set, and have minimum degree five with that degree attained.",
+          "reviewer": "site-review-wxxVKNy0i9XjmjFEnsN5RSKFfpo3lI4mVSJoXjuJa-Q",
+          "scope": "The exact assertion appears in Section Three, subsection Two. The neighboring finite enumeration stops at forty-eight, and the separately stated asymptotic results express square-root error bounds.",
+          "source_statement": "The final sentence after Example Eighteen asks whether the displayed exact value from the preceding enumeration is attained at every multiple of three strictly above forty-eight."
+        },
+        "dependencies": "Mathlib supplies finite index sets, simple graphs, finite cardinality, and continuity. The target defines the drawing and graph invariants explicitly. Theorem Twelve is literature evidence for the lower bound. Exact attainment is kept as a proof obligation.",
+        "domains": "Orders and degree counts are natural numbers. Each graph is relabeled on the finite set of indices below the order. A planar drawing uses distinct vertex locations and continuous simple arcs with the required incidence conditions.",
+        "evidence": {
+          "audit_sha256": "b1568fe46ee442f025655a002bec54ce50b4fc883187b55493d0197fc7c6aa19",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9103b23200d1f5762d395e4832c2ecdfd6bbfb9389a8ac83c19e4fafe7883de3"
+        },
+        "nonvacuity": "The order hypotheses are satisfied at fifty-one. An order with an empty feasible class would fail the explicit attainment obligation, so a vacuous universal lower bound cannot certify the minimum.",
+        "preparer": "site-publication-4b6df321bb6bf433a954189d05013b46d265c445",
+        "reviewer": "site-review-wxxVKNy0i9XjmjFEnsN5RSKFfpo3lI4mVSJoXjuJa-Q",
+        "source_sha256": "9aab41f98e3c92f2b842ab3fb2799c0b6603a8d668e50b84c7acea65c664514d",
+        "target_digest": "f9463b3753aaa8cc1e2c69d2f18872a2ea9eeeebb89bc68c3e909035604dab7f"
+      },
       "source": {
         "authors": [
           "Yair Caro",
@@ -36,7 +60,7 @@
         "revision": "4b6df321bb6bf433a954189d05013b46d265c445",
         "sha256": "9aab41f98e3c92f2b842ab3fb2799c0b6603a8d668e50b84c7acea65c664514d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f9463b3753aaa8cc1e2c69d2f18872a2ea9eeeebb89bc68c3e909035604dab7f"
     }
   }

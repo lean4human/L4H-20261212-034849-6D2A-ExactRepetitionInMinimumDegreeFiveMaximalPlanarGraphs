@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The paper defines maximal planarity by edge addition and, at the allowed orders, also identifies the class with triangulations of the sphere.",
+      "clause": "maximal-planar-graph",
+      "conclusion": "A feasible graph has a plane drawing, and every planar supergraph on its vertex set equals the graph. This captures edge maximality.",
+      "definitions": "The drawing has distinct vertex points and simple continuous arcs. Edge interiors avoid every vertex, and different edges meet only at an endpoint they share.",
+      "dependencies": "Planarity is defined through points in the real plane and continuous injective arcs on a closed unit interval. SimpleGraph supplies the supergraph order.",
+      "hypotheses": "SimpleGraph encodes undirected adjacency with no loops or multiple edges. Adjacency can be drawn once for each increasing endpoint pair.",
+      "nonvacuity": "Each label represents one of the prescribed vertices. The existence conjunct will require a graph that meets this condition for each allowed order.",
+      "quantifiers": "For each allowed order, the graph class is considered on a single vertex set. Maximality tests every planar supergraph on that same set.",
+      "scope_and_credit": "Section One calls a graph maximal planar if it is planar and adding any edge destroys planarity. Section Three uses that class for the selected minimum degree.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty vertex set could satisfy the universal degree bound alone. The witness clause excludes it and also excludes a graph with all degrees above five.",
+      "clause": "minimum-degree-five",
+      "conclusion": "The two conjuncts together give minimum degree exactly five and apply to both the attaining graph and every graph in the lower-bound claim.",
+      "definitions": "The degree of a vertex is the cardinality of its subtype of adjacent vertices, as appropriate for a finite simple graph.",
+      "dependencies": "The degree count uses finite cardinality on the neighbors in the fixed vertex set. It has no dependency on a choice of plane drawing.",
+      "hypotheses": "The graph is finite and simple. The conjunction requires degree at least five everywhere and a witness to equality.",
+      "nonvacuity": "The minimum-degree witness belongs to the graph itself, so using the definition forces an actual degree-five vertex.",
+      "quantifiers": "The lower-degree threshold is checked at every vertex, and there is at least one vertex of degree exactly five.",
+      "scope_and_credit": "The minimum in Section One and Theorem Twelve is taken at minimum degree equal to the chosen value, which is five in this question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An unrepresented degree would have multiplicity zero. At the allowed positive orders it cannot increase the maximum.",
+      "clause": "degree-repetition",
+      "conclusion": "The finite supremum is the maximum multiplicity of a degree. This agrees with the zero-width spread in the paper.",
+      "definitions": "Vertex degree is the cardinality of the adjacency subtype. The repetition number is the largest cardinality among the equal-degree vertex classes.",
+      "dependencies": "The definition uses the finite index set and cardinalities of subtypes. Degree counts depend only on adjacency and are invariant under relabeling.",
+      "hypotheses": "The graph has finitely many vertices, and the order restriction ensures that there are represented degree values.",
+      "nonvacuity": "The degree class of every vertex contains that vertex. The repetition number at any permitted order therefore measures a nonempty class.",
+      "quantifiers": "For every vertex the definition counts all vertices with its degree, and the finite supremum ranges over the degree values represented by these vertices.",
+      "scope_and_credit": "The paper credits Caro and West for introducing the repetition number. Caro, Škrekovski and Zarb pose the specific exact-attainment question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Forty-eight is outside the strict cutoff. Fifty-one is the first admissible order and the candidate repetition there is twenty-one.",
+      "clause": "orders",
+      "conclusion": "At every order obeying both tests, the target requires the claimed exact minimum on the graphs of that order.",
+      "definitions": "The order is the number of vertices. Divisibility by three has the same meaning as congruence to zero modulo three.",
+      "dependencies": "Natural divisibility makes the quotient exact because twelve is also a multiple of three. The use of naturals preserves the restricted integer domain.",
+      "hypotheses": "The cutoff is strict and the order must be a multiple of three. Every integer satisfying the cutoff belongs to the natural numbers.",
+      "nonvacuity": "There are admissible orders, starting at fifty-one and continuing in steps of three without an upper limit.",
+      "quantifiers": "The target universally quantifies the order and requires the two order conditions before asserting either graph obligation.",
+      "scope_and_credit": "The last sentence after Example Eighteen specifies these exact order conditions, following enumeration through forty-eight.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The original enumeration supplies exact values through forty-eight. At fifty-one the existence conjunct requires a feasible graph of repetition twenty-one.",
+      "clause": "attainment",
+      "conclusion": "The positive assertion supplies a graph whose repetition is exactly one third of the sum of the order and twelve. It is paired with the common lower bound.",
+      "definitions": "The admissible graph predicate uses finite simple graphs, planar edge maximality and exact minimum degree five. Its repetition is the maximum degree multiplicity.",
+      "dependencies": "Theorem Twelve gives the necessary equality degree sequence. For a graph with that sequence at an allowed order, the two largest multiplicities both equal the candidate.",
+      "hypotheses": "The order is a multiple of three strictly above forty-eight. The witness must meet both graph predicates and attain the specified repetition.",
+      "nonvacuity": "If the graph class were empty at an allowed order, the existential conjunct would fail. It is therefore a substantive obligation at every order.",
+      "quantifiers": "Each permitted order has its own existentially quantified graph. The order of this witness is fixed by the vertex type.",
+      "scope_and_credit": "Caro, Škrekovski and Zarb leave this existence assertion open after Example Eighteen. The quadratic family of Theorem Seventeen has orders congruent to one modulo three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Theorem Twelve gives the ceiling bound. At every admissible order the division has zero remainder, including the first instance at fifty-one.",
+      "clause": "universal-lower-bound",
+      "conclusion": "The inequality places the candidate on the lower side and the repetition of each feasible graph on the upper side. With attainment it yields the minimum.",
+      "definitions": "The quantity ordered in Lean is the repetition number, which the paper identifies with the spread at width zero.",
+      "dependencies": "Theorem Twelve, part two, is the source for the universal bound. The target still exposes the inequality as a Lean obligation for the same graph class.",
+      "hypotheses": "Both planar edge maximality and minimum degree exactly five are required for the graph. The shared order hypotheses supply exact division by three.",
+      "nonvacuity": "The universal bound covers every feasible graph, and the separate attaining witness ensures a nonempty class at each admissible order if the proposition is proved.",
+      "quantifiers": "At each permitted order the lower-bound obligation ranges over every graph of that order, independently of any graph selected for attainment.",
+      "scope_and_credit": "The authors prove the lower bound. The exact continuation posed after Example Eighteen also requires the independent existence obligation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9103b23200d1f5762d395e4832c2ecdfd6bbfb9389a8ac83c19e4fafe7883de3",
+  "repository": "lean4human/L4H-20261212-034849-6D2A-ExactRepetitionInMinimumDegreeFiveMaximalPlanarGraphs",
+  "reviewer_operation": "site-review-wxxVKNy0i9XjmjFEnsN5RSKFfpo3lI4mVSJoXjuJa-Q",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Section One defines maximal planar graphs, repetition as zero-width spread, and the minimum over graphs of a prescribed minimum degree. The final sentence after Example Eighteen asks about attaining the displayed value at all multiples of three greater than forty-eight. The frozen target covers the definitions, order conditions, existence of an attaining graph, and the bound for every feasible graph. This expresses the entire exact-minimum question. The degree sequence describes equality and the finite enumeration and asymptotic results are background.",
+  "source_digest": "9aab41f98e3c92f2b842ab3fb2799c0b6603a8d668e50b84c7acea65c664514d",
+  "target_id": "proposition"
+}

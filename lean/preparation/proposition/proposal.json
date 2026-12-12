@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The graphs are finite, simple, and maximal planar, with minimum degree exactly five.",
+      "id": "maximal-planar-graph",
+      "lean_fragment": "def HasNoncrossingPlaneDrawing {n : ℕ} (G : SimpleGraph (Fin n)) : Prop :=\n  ∃ point : Fin n → ℝ × ℝ,\n    Function.Injective point ∧\n    ∃ arc : Fin n → Fin n → Set.Icc (0 : ℝ) 1 → ℝ × ℝ,\n      (∀ u v, u < v → G.Adj u v →\n        Continuous (arc u v) ∧ Function.Injective (arc u v) ∧\n        arc u v ⟨0, ⟨le_rfl, zero_le_one⟩⟩ = point u ∧\n        arc u v ⟨1, ⟨zero_le_one, le_rfl⟩⟩ = point v ∧\n        (∀ t w, arc u v t = point w → w = u ∨ w = v)) ∧\n      (∀ u v x y, u < v → x < y → G.Adj u v → G.Adj x y →\n        (u ≠ x ∨ v ≠ y) → ∀ t s, arc u v t = arc x y s →\n          ∃ w, (w = u ∨ w = v) ∧ (w = x ∨ w = y) ∧ arc u v t = point w)\n\ndef IsEdgeMaximalPlanar {n : ℕ} (G : SimpleGraph (Fin n)) : Prop :=\n  HasNoncrossingPlaneDrawing G ∧\n    ∀ H : SimpleGraph (Fin n), G ≤ H → HasNoncrossingPlaneDrawing H → H = G",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "whose minimum degree is exactly five",
+      "id": "minimum-degree-five",
+      "lean_fragment": "def HasMinimumDegreeFive {n : ℕ} (G : SimpleGraph (Fin n)) : Prop :=\n  (∀ v, 5 ≤ planarGraphVertexDegree G v) ∧ ∃ v, planarGraphVertexDegree G v = 5",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a finite simple graph $G$, let $\\mathrm{rep}(G)$ be the greatest number of vertices of any one degree.",
+      "id": "degree-repetition",
+      "lean_fragment": "noncomputable def planarGraphVertexDegree {n : ℕ} (G : SimpleGraph (Fin n))\n    (v : Fin n) : ℕ :=\n  Nat.card {w : Fin n // G.Adj v w}\n\ndef HasMinimumDegreeFive {n : ℕ} (G : SimpleGraph (Fin n)) : Prop :=\n  (∀ v, 5 ≤ planarGraphVertexDegree G v) ∧ ∃ v, planarGraphVertexDegree G v = 5\n\nnoncomputable def planarGraphRepetitionNumber {n : ℕ} (G : SimpleGraph (Fin n)) : ℕ :=\n  (Finset.univ : Finset (Fin n)).sup fun v =>\n    Nat.card {w : Fin n // planarGraphVertexDegree G w = planarGraphVertexDegree G v}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$n\\in\\mathbb{N}$, $n>48$, and $3\\mid n$.",
+      "id": "orders",
+      "lean_fragment": "∀ n : ℕ, 48 < n → 3 ∣ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is the following equality true for every integer $n>48$ divisible by $3$?\n\n$$\\mathrm{MP}(n,5,0)=\\frac{n+12}{3}$$",
+      "id": "attainment",
+      "lean_fragment": "(∃ G : SimpleGraph (Fin n),\n      IsEdgeMaximalPlanar G ∧ HasMinimumDegreeFive G ∧\n        planarGraphRepetitionNumber G = (n + 12) / 3)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Theorem 12(ii) proves the lower bound $\\mathrm{MP}(n,5,0)\\ge\\left\\lceil (n+12)/3\\right\\rceil$.",
+      "id": "universal-lower-bound",
+      "lean_fragment": "(∀ G : SimpleGraph (Fin n), IsEdgeMaximalPlanar G → HasMinimumDegreeFive G →\n      (n + 12) / 3 ≤ planarGraphRepetitionNumber G)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4b6df321bb6bf433a954189d05013b46d265c445",
+  "reading": {
+    "en": {
+      "contribution": "For each allowed order, the target asks for an attaining graph and a universal lower bound. The candidate is one third of the sum of the order and twelve. The graphs are finite, simple and maximal planar, with minimum degree exactly five.",
+      "credit": "Yair Caro, Riste Škrekovski and Christina Zarb posed the question after Example Eighteen. Their Theorem Twelve gives the lower bound and forces the equality degree sequence. Their enumeration verifies the preceding finite range. Their Theorems Seventeen and Fifty give square-root error estimates on a quadratic family and at all sufficiently large orders, respectively.",
+      "motivation": "The authors found that the lower bound on degree repetition is attained at every multiple of three from twenty-four through forty-eight. They ask whether exact attainment continues at every later multiple of three.",
+      "statement": "For a finite simple graph $G$, let $\\mathrm{rep}(G)$ be the greatest number of vertices of any one degree. Let $\\mathrm{MP}(n,5,0)$ be the minimum of $\\mathrm{rep}(G)$ over maximal planar graphs on $n$ vertices whose minimum degree is exactly five. Is the following equality true for every integer $n>48$ divisible by $3$?\n\n$$\\mathrm{MP}(n,5,0)=\\frac{n+12}{3}$$\n\nTheorem 12(ii) proves the lower bound $\\mathrm{MP}(n,5,0)\\ge\\left\\lceil (n+12)/3\\right\\rceil$. At the orders in question, attaining the bound is equivalent to realizing the degree sequence $5^s6^s7^{s-12}$ with $s=(n+12)/3$ as a maximal planar graph. The exact values from the search after Example 18 cover $n\\in\\{24,27,\\ldots,48\\}$. Theorem 17 gives a square-root error along $n=3L^2+3L+7$ for integers $L\\ge 4$, and Theorem 50 gives $\\mathrm{MP}(n,5,0)=n/3+O(\\sqrt n)$ for all sufficiently large $n$.",
+      "title": "Exact repetition number in maximal planar graphs of minimum degree five at orders divisible by three"
+    },
+    "zh": {
+      "contribution": "目标要求在每个允许的阶数上存在一张达到候选值的图，并且同阶的所有可行图的重复数均至少为该候选值。候选值为阶数与十二之和的三分之一。可行图是最小度恰为五的有限简单极大平面图。",
+      "credit": "Yair Caro、Riste Škrekovski 和 Christina Zarb 在例十八后提出此问，在定理十二中证明下界并确定取等所需的度序列，还通过枚举验证了此前的有限阶数范围。定理十七和定理五十分别给出显式二次阶数族及所有充分大阶数上的平方根量级误差界。",
+      "motivation": "作者通过枚举发现，二十四至四十八之间每个能被三整除的阶数都可以达到度数重复数的下界。他们追问此后每个能被三整除的阶数是否依然可以精确取等。",
+      "statement": "对有限简单图 $G$，以 $\\mathrm{rep}(G)$ 表示度数相同的顶点的最大个数。令 $\\mathrm{MP}(n,5,0)$ 为所有有 $n$ 个顶点且最小度恰为五的极大平面图的 $\\mathrm{rep}(G)$ 的最小值。对于每个大于 $48$ 且为 $3$ 的倍数的整数 $n$，是否都有下式成立？\n\n$$\\mathrm{MP}(n,5,0)=\\frac{n+12}{3}$$\n\n定理 12(ii) 证明了下界 $\\mathrm{MP}(n,5,0)\\ge\\left\\lceil (n+12)/3\\right\\rceil$。对本题所问的阶数，达到该下界等价于用极大平面图实现度序列 $5^s6^s7^{s-12}$，其中 $s=(n+12)/3$。例 18 后报告的搜索给出了 $n\\in\\{24,27,\\ldots,48\\}$ 的精确值。定理 17 对整数 $L\\ge 4$ 给出的阶数族 $n=3L^2+3L+7$ 具有平方根量级误差，而定理 50 证明，对所有充分大的 $n$，有 $\\mathrm{MP}(n,5,0)=n/3+O(\\sqrt n)$。",
+      "title": "阶数大于四十八且为三的倍数时最小度为五的极大平面图的最小重复数"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-034849-6D2A-ExactRepetitionInMinimumDegreeFiveMaximalPlanarGraphs",
+  "review_scope": {
+    "boundary_cases": "The strict cutoff excludes forty-eight and the first included order is fifty-one, with candidate repetition twenty-one. The divisibility hypothesis excludes each other residue class and ensures an integral quotient.",
+    "correspondence": {
+      "conclusion": "At every permitted order, some feasible graph has repetition equal to one third of the sum of the order and twelve, and every feasible graph of that order has repetition at least this value.",
+      "correspondence": "An exact minimum over a finite graph class consists of an attained value and a lower bound for the entire class. Divisibility makes the Lean natural division exact and agrees with the ceiling in Theorem Twelve.",
+      "definitions": "Repetition is the largest multiplicity of a vertex degree. The candidate graphs are simple graphs on the given number of vertices and are maximal under planar edge addition with minimum degree exactly five.",
+      "hypotheses": "Each order is a natural number strictly greater than forty-eight and divisible by three. Every feasible graph must be finite, simple, planar, edge maximal on its vertex set, and have minimum degree five with that degree attained.",
+      "reviewer": "site-review-wxxVKNy0i9XjmjFEnsN5RSKFfpo3lI4mVSJoXjuJa-Q",
+      "scope": "The exact assertion appears in Section Three, subsection Two. The neighboring finite enumeration stops at forty-eight, and the separately stated asymptotic results express square-root error bounds.",
+      "source_statement": "The final sentence after Example Eighteen asks whether the displayed exact value from the preceding enumeration is attained at every multiple of three strictly above forty-eight."
+    },
+    "dependencies": "Mathlib supplies finite index sets, simple graphs, finite cardinality, and continuity. The target defines the drawing and graph invariants explicitly. Theorem Twelve is literature evidence for the lower bound. Exact attainment is kept as a proof obligation.",
+    "domains": "Orders and degree counts are natural numbers. Each graph is relabeled on the finite set of indices below the order. A planar drawing uses distinct vertex locations and continuous simple arcs with the required incidence conditions.",
+    "nonvacuity": "The order hypotheses are satisfied at fifty-one. An order with an empty feasible class would fail the explicit attainment obligation, so a vacuous universal lower bound cannot certify the minimum.",
+    "preparer": "site-publication-4b6df321bb6bf433a954189d05013b46d265c445",
+    "reviewer": "site-review-wxxVKNy0i9XjmjFEnsN5RSKFfpo3lI4mVSJoXjuJa-Q",
+    "source_sha256": "9aab41f98e3c92f2b842ab3fb2799c0b6603a8d668e50b84c7acea65c664514d",
+    "target_digest": "f9463b3753aaa8cc1e2c69d2f18872a2ea9eeeebb89bc68c3e909035604dab7f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Yair Caro",
+      "Riste Škrekovski",
+      "Christina Zarb"
+    ],
+    "locator": "Section Three, subsection Two, final sentence of the paragraph after Example Eighteen.",
+    "path": "README.md",
+    "prior_credit": "Caro, Škrekovski and Zarb proved the lower bound and determined the degree sequence required for equality in Theorem Twelve, part two. Their search established exact attainment at multiples of three from twenty-four through forty-eight. Theorem Seventeen bounds the error along its explicit quadratic family, and Theorem Fifty gives a square-root error at all sufficiently large orders.\nCaro、Škrekovski 和 Zarb 在定理十二第二部分证明了下界，并确定了取等时必需的度序列。他们通过搜索验证了二十四至四十八之间所有三的倍数阶都达到该下界。定理十七给出一个显式二次阶数族上的误差界，定理五十给出所有充分大阶数上的平方根误差界。",
+    "revision": "4b6df321bb6bf433a954189d05013b46d265c445",
+    "sha256": "9aab41f98e3c92f2b842ab3fb2799c0b6603a8d668e50b84c7acea65c664514d"
+  },
+  "source_digest": "9aab41f98e3c92f2b842ab3fb2799c0b6603a8d668e50b84c7acea65c664514d",
+  "sources": {
+    "README.md": {
+      "sha256": "9aab41f98e3c92f2b842ab3fb2799c0b6603a8d668e50b84c7acea65c664514d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- A plane drawing by simple arcs. Each edge is indexed by its increasing pair of endpoints. -/\ndef HasNoncrossingPlaneDrawing {n : ℕ} (G : SimpleGraph (Fin n)) : Prop :=\n  ∃ point : Fin n → ℝ × ℝ,\n    Function.Injective point ∧\n    ∃ arc : Fin n → Fin n → Set.Icc (0 : ℝ) 1 → ℝ × ℝ,\n      (∀ u v, u < v → G.Adj u v →\n        Continuous (arc u v) ∧ Function.Injective (arc u v) ∧\n        arc u v ⟨0, ⟨le_rfl, zero_le_one⟩⟩ = point u ∧\n        arc u v ⟨1, ⟨zero_le_one, le_rfl⟩⟩ = point v ∧\n        (∀ t w, arc u v t = point w → w = u ∨ w = v)) ∧\n      (∀ u v x y, u < v → x < y → G.Adj u v → G.Adj x y →\n        (u ≠ x ∨ v ≠ y) → ∀ t s, arc u v t = arc x y s →\n          ∃ w, (w = u ∨ w = v) ∧ (w = x ∨ w = y) ∧ arc u v t = point w)\n\ndef IsEdgeMaximalPlanar {n : ℕ} (G : SimpleGraph (Fin n)) : Prop :=\n  HasNoncrossingPlaneDrawing G ∧\n    ∀ H : SimpleGraph (Fin n), G ≤ H → HasNoncrossingPlaneDrawing H → H = G\n\nnoncomputable def planarGraphVertexDegree {n : ℕ} (G : SimpleGraph (Fin n))\n    (v : Fin n) : ℕ :=\n  Nat.card {w : Fin n // G.Adj v w}\n\ndef HasMinimumDegreeFive {n : ℕ} (G : SimpleGraph (Fin n)) : Prop :=\n  (∀ v, 5 ≤ planarGraphVertexDegree G v) ∧ ∃ v, planarGraphVertexDegree G v = 5\n\nnoncomputable def planarGraphRepetitionNumber {n : ℕ} (G : SimpleGraph (Fin n)) : ℕ :=\n  (Finset.univ : Finset (Fin n)).sup fun v =>\n    Nat.card {w : Fin n // planarGraphVertexDegree G w = planarGraphVertexDegree G v}\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 48 < n → 3 ∣ n →\n    (∃ G : SimpleGraph (Fin n),\n      IsEdgeMaximalPlanar G ∧ HasMinimumDegreeFive G ∧\n        planarGraphRepetitionNumber G = (n + 12) / 3) ∧\n    (∀ G : SimpleGraph (Fin n), IsEdgeMaximalPlanar G → HasMinimumDegreeFive G →\n      (n + 12) / 3 ≤ planarGraphRepetitionNumber G)\n",
+    "state": "preparing",
+    "target_digest": "f9463b3753aaa8cc1e2c69d2f18872a2ea9eeeebb89bc68c3e909035604dab7f"
+  },
+  "target_id": "proposition"
+}
